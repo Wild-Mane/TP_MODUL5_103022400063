@@ -1,17 +1,32 @@
 ﻿// See https://aka.ms/new-console-template for more information
 class HaloGeneric
 {
-    public void SapaUser<type>(type X)
+    public static void Sapauser<Type>(Type X)
     {
-        Console.WriteLine("Halo user " + X);
+        Console.WriteLine("Halo User: " + X);
     }
 }
 
-class main
+class DataGeneric<Type>
 {
-    static void Main(string[] args)
+    private Type data;
+    public DataGeneric(Type data)
     {
-        HaloGeneric halo = new HaloGeneric();
-        halo.SapaUser<String>("test");
+        this.data = data;
+    }
+    public void PrintData()
+    {
+        Type Y = this.data;
+        Console.WriteLine("Data yang tersimpan adalah: " + Y);
+    }
+}
+
+public class main
+{
+    public static void Main(string[] args)
+    {
+        HaloGeneric.Sapauser<string>("test");
+        DataGeneric<int> dataInt = new DataGeneric<int>(2);
+        dataInt.PrintData();
     }
 }
